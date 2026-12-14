@@ -1,97 +1,127 @@
 import React from 'react';
-import Footer from '@/components/Footer/Footer';
-import Header from '@/components/Header/Header';
-import me from '@/assets/images/me.jpeg';
-import Head from 'next/head';
 import Image from 'next/image';
-import Experience from '@/components/sections/Experience';
-import Yabacon from '@/assets/svg/Yabacon';
-import Yep from '@/assets/svg/Yep';
-import Esoft from '@/assets/svg/Esl';
-import Esca from '@/assets/svg/Esca';
-import taxtech from '@/assets/images/taxtech.png';
+import { FiArrowUpRight } from 'react-icons/fi';
+import me from '@/assets/images/me.jpeg';
+import Seo from '@/components/Seo';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
+import ExperienceTimeline from '@/components/sections/Experience';
+import Skills from '@/components/sections/Skills';
+import Contact from '@/components/sections/Contact';
+import { site } from '@/config/site';
 
-const About = () => {
-  return (
-    <>
-      <Head>
-        <title>Christian Chiemela | About page</title>
-        <meta name="description" content="Christian Chiemela about page" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/me.jpeg" />
-        <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,301,701,300,501,401,400&display=swap" rel="stylesheet" />
-        <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,400,700,500,600,300&display=swap" rel="stylesheet" />
-      </Head>
-      <main>
-        <Header />
-        <span className="absolute bg-gray-500 -left-28 -top-28 rounded-full opacity-[20%] blur-3xl aspect-square h-[350px] -z-10 animate-pulse" />
-        <div className='relative py-36 w-[80%] mx-auto'>
-          <div className='font-font-clash'>
-            <h1 className='text-2xl'>Hello,</h1>
-            <p className='xl:text-6xl lg:text-5xl text-4xl mt-4 font-medium'>My Journey in Tech Community</p>
-            <p className='lg:text-2xl text-lg mt-10 leading-normal'>With extensive experience as a software developer, I’ve honed my skills in JavaScript, HTML5, CSS3, ReactJS, TypeScript, NodeJS, NextJS, Goland, React Native, and TailwindCSS. I excel in problem-solving, project management, and driving initiatives with a high level of expertise. In my previous roles, I have significantly contributed to team success and business growth through effective problem-solving, teamwork, and Agile methodologies.
+const principles = [
+  {
+    title: 'Product-minded engineering',
+    body: 'I sit in planning with product and design, not just sprint delivery. I care about why we build something as much as how.',
+  },
+  {
+    title: 'Quality that scales',
+    body: 'Clear frontend architecture, shared coding standards and thoughtful code review keep teams fast as the codebase grows.',
+  },
+  {
+    title: 'Built with empathy',
+    body: 'Banking, payments and tax tools serve people at important moments. I build interfaces that are clear, accessible and dependable.',
+  },
+];
 
-              I stay attuned to the latest industry advancements, with a strong track record of leadership and collaboration. I thrive in collaborative environments, where I lead and coordinate efforts to achieve shared goals.</p>
-            {/* <Image className='w-full h-[600px] object-fill bg-no-repeat' src={me} alt="personal" /> */}
-            <p className='lg:text-2xl mt-5 leading-normal text-lg'>I am forward-thinking and stay attuned to the latest advancements in my field, with a strong track record of leadership and collaboration. I thrive in collective brainstorming sessions, where I coordinate activities to achieve shared goals.</p>
+const About = () => (
+  <>
+    <Seo
+      title="About"
+      path="/about"
+      description={`About ${site.name}: ${site.role} with experience leading web and mobile development across fintech, govtech and SaaS.`}
+    />
+
+    <section className="container-page pt-32 md:pt-44">
+      <div className="grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+        <div>
+          <p className="eyebrow animate-fade-up">About</p>
+          <h1 className="mt-5 animate-fade-up text-4xl font-medium leading-[1.05] tracking-tight [animation-delay:80ms] md:text-6xl">
+            Engineer, team lead and lifelong learner.
+          </h1>
+          <div className="mt-8 animate-fade-up space-y-5 text-lg leading-relaxed text-zinc-300 [animation-delay:160ms]">
+            <p>
+              I&apos;m Christian, a {site.role.toLowerCase()} based in {site.location}. Since {site.careerStart} I&apos;ve
+              built production applications across the full product lifecycle, from requirements and architecture to
+              implementation, testing and release on web and mobile.
+            </p>
+            <p>
+              Today I lead frontend and mobile development at Taxtech, where I work with engineers, product managers and
+              designers on OredoPay, a taxpayer platform for Oredo Local Government. Before that I built a business
+              payment wallet at Yep! Pay and shipped a full church management app at eSoft Responses.
+            </p>
+            <p>
+              I do my best work in collaborative teams: brainstorming with product, setting technical direction and
+              helping other engineers grow through code review. I keep up with how the industry is evolving, so the
+              products I build stay modern and maintainable.
+            </p>
           </div>
-          <h3 className='xl:text-6xl lg:text-5xl text-2xl mt-16 font-medium font-font-clash'>Highlights Experiences</h3>
-          <Experience
-            logo={<Image className='mt-7 w-80 h-12' width={400} height={400} src={taxtech} alt='taxtech' />}
-            name='Taxtech'
-            startDate='SINCE JAN 2024'
-            endDate='PRESENT'
-            position='Lead Mobile and Frontend Developer'
-            description={`
-              Collaborate with a team of developers, product managers, and designers to build the OredoPay web and mobile applications, a comprehensive taxpayer platform for Oredo Local Government in Nigeria.
-•Contribute to strategic planning and decision-making processes, leveraging technical expertise and industry insights to drive product innovation and business growth.
-•Conduct code reviews, testing, and debugging to maintain high-quality code standards and optimize application performance.
-•Contribute to ongoing development and refinement of OredoPay, incorporating user feedback and industry best practices to drive innovation and excellence in the product offering.
-            `}
-          />
-          <Experience
-            logo={<Yep />}
-            name='Yep! Pay'
-            startDate='SINCE MARCH 2022'
-            endDate='APRIL 2023'
-            position='Mid Frontend Developer'
-            description={`
-              Collaborated with Yep! team to develop apayment wallet solution for businesses, incorporating user-friendlyinterfaces and seamless payment functionalities.
-Defined project goals, timelines, and deliverables, ensuring alignment with business objectives and client requirements. Developed and implemented fronted architecture and coding standards, promoting best practices and maintaining code quality and consistency across the application.
-•Contributed to strategic planning and decision-making processes, leveraging technical expertise and industry insights to drive product innovation and business growth
-            `}
-          />
-          <Experience
-            logo={<Esoft />}
-            name='esoft Responses'
-            startDate='SINCE APRIL 2021'
-            endDate='MARCH 2022'
-            position='Junior Frontend Developer'
-            description={`
-            Spearheaded the development of a comprehensive church application from inception to deployment, incorporating features such a s event calendars,s e r m o n archives, and online donations.
-olmolemented user-friendly interfaces using modern front-end technologies such as Reactis and tailored the application to
-              Spearheaded the development of a comprehensive church application from inception to deployment, incorporating features such a s event calendars, sermon archives, and online donations.
-•Implemented user-friendly interfaces using modern front-end technologies such as React.js and tailored the application to provide seamless experiences across devices.
-•Conducted thorough testing and debugging throughout the development lifecycle to identify and address issues promptly, ensuring a reliable and high-performance application.
-•Collaborated closely with stakeholders, including church leadership and members, to gather requirements and ensure alignment with the organization's mission and goals.
-            `}
-          />
-          <Experience
-            logo={<Esca />}
-            name='Esca Menu'
-            startDate='SINCE SEPT 2020'
-            endDate='MARCH 2021'
-            position='Intern Frontend Developer'
-            description={`
-              Learnt code review by providing constructive feedback.
-              Wrote clean and maintainable code by using best practices.
-            `}
-          />
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-12 px-6">
+              Download résumé <FiArrowUpRight aria-hidden />
+            </a>
+            <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost h-12 px-6">
+              LinkedIn <FiArrowUpRight aria-hidden />
+            </a>
+          </div>
         </div>
-        <Footer />
-      </main>
-    </>
-  )
-}
+
+        <Reveal className="lg:pt-10">
+          <div className="card overflow-hidden p-2">
+            <div className="relative aspect-square overflow-hidden rounded-xl">
+              <Image
+                src={me}
+                alt={`Portrait of ${site.name}`}
+                fill
+                priority
+                placeholder="blur"
+                sizes="(min-width: 1024px) 400px, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+          <dl className="mt-6 space-y-4 text-sm">
+            {[
+              ['Location', `${site.location} · ${site.timezone}`],
+              ['Availability', site.availability],
+              ['Focus', 'Frontend, mobile & team leadership'],
+            ].map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-6 border-b border-white/[0.06] pb-4">
+                <dt className="text-zinc-500">{k}</dt>
+                <dd className="text-right text-zinc-200">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+    </section>
+
+    <section aria-labelledby="principles-title" className="container-page pt-28 md:pt-36">
+      <SectionHeading id="principles-title" index="01" eyebrow="How I work" title="What I bring to a team" />
+      <div className="grid gap-6 md:grid-cols-3">
+        {principles.map((p, i) => (
+          <Reveal key={p.title} delay={i * 80} className="card p-7">
+            <span className="font-display text-sm text-accent">0{i + 1}</span>
+            <h3 className="mt-6 text-xl font-medium">{p.title}</h3>
+            <p className="mt-3 leading-relaxed">{p.body}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="experience" className="container-page scroll-mt-28 pt-28 md:pt-36">
+      <SectionHeading id="experience" index="02" eyebrow="Experience" title="Career so far" />
+      <ExperienceTimeline />
+    </section>
+
+    <section aria-labelledby="toolkit-title" className="container-page pt-28 md:pt-36">
+      <SectionHeading id="toolkit-title" index="03" eyebrow="Toolkit" title="Skills & technologies" />
+      <Skills />
+    </section>
+
+    <Contact />
+  </>
+);
 
 export default About;

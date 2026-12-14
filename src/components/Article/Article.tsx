@@ -1,20 +1,34 @@
-import Link from 'next/link';
 import React from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
+import Reveal from '@/components/Reveal';
+import { articles } from '@/helpers/data';
 
-const Article = () => {
-  return (
-     <div>
-        <p className='lg:text-3xl md:text-2xl text-xl font-font-satoshi font-extrabold'>
-        Generating and use of SSH key for Github permission denied (public-key) for window users.
-        </p>
-        <div className='md:text-md text-sm my-3 flex justify-between items-center'>
-        <div><span className='mr-2'>2023-02-12</span> | <span className='ml-2'>5 mins Read</span></div>
-        <div className='text-xs bg-gray-800/60 w-12 h-6 rounded-full flex justify-center items-center cursor-pointer hover:opacity-60'>
-          <Link target='_blank' href="https://medium.com/@chrisfidel.international/generating-and-use-of-ssh-key-for-github-permission-denied-public-key-for-window-users-c19690d04ff0">View</Link>
-        </div>
-        </div>
-    </div>
-  )
-}
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-export default Article;
+const ArticleList = () => (
+  <ul className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+    {articles.map((article) => (
+      <Reveal as="li" key={article.url}>
+        <a
+          href={article.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex flex-col gap-3 py-7 md:flex-row md:items-center md:justify-between md:gap-10"
+        >
+          <div>
+            <h3 className="text-xl font-medium transition group-hover:text-accent md:text-2xl">{article.title}</h3>
+            <p className="mt-2 text-sm text-zinc-500">
+              <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.readTime} · {article.platform}
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 text-sm text-zinc-300 group-hover:text-zinc-50">
+            Read article <FiArrowUpRight aria-hidden className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </a>
+      </Reveal>
+    ))}
+  </ul>
+);
+
+export default ArticleList;
